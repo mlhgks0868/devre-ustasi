@@ -1,5 +1,5 @@
 <Solution>
   <Project Path="DevreUstasi.Core/DevreUstasi.Core.csproj" />
-  <Project Path="DevreUstasi.Data/DevreUstasi.Data.csproj" />
-  <Project Path="DevreUstasi.WinForms/DevreUstasi.WinForms.csproj" />
+  <Project Path="DevreUstasi.Data/DevreUstasi.Data.csproj" Id="d6938df6-df15-4e02-8c62-a9abb4c2d3f2" />
+  <Project Path="DevreUstasi.WinForms/DevreUstasi.WinForms.csproj" Id="1cca22e8-e909-4cd7-9e35-7f57a6cc4c53" />
 </Solution>
