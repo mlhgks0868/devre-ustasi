@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="DevreUstasi.Core/DevreUstasi.Core.csproj" />
+  <Project Path="DevreUstasi.Data/DevreUstasi.Data.csproj" />
+  <Project Path="DevreUstasi.WinForms/DevreUstasi.WinForms.csproj" />
+</Solution>
