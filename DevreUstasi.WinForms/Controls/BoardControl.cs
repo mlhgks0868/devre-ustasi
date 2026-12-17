@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
@@ -29,7 +30,8 @@ namespace DevreUstasi.WinForms.Controls
         private int _spinX = -1, _spinY = -1;
         private float _spinAngle;         // Dönme animasyonu: -90 → 0
         private bool _eventRaised;
-
+        private readonly Stopwatch _clock = Stopwatch.StartNew();
+        private double _lastTime;
         public int Moves { get; private set; }
         public bool IsLocked { get; set; }
         public Board Board => _board;
@@ -45,7 +47,7 @@ namespace DevreUstasi.WinForms.Controls
                      ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
             SetStyle(ControlStyles.StandardDoubleClick, false); // Hızlı tıklamalar kaybolmasın
             BackColor = BgColor;
-            _timer = new Timer { Interval = 30 };
+            _timer = new Timer { Interval = 15 };
             _timer.Tick += OnTick;
         }
 
@@ -68,17 +70,23 @@ namespace DevreUstasi.WinForms.Controls
         private void OnTick(object sender, EventArgs e)
         {
             if (_board == null) return;
-            _pulse += 0.15f;
+
+            // Delta time: geçen gerçek süre (sn). Hız FPS'ten bağımsız olur.
+            double now = _clock.Elapsed.TotalSeconds;
+            float dt = (float)Math.Min(now - _lastTime, 0.05);
+            _lastTime = now;
+
+            _pulse += 5f * dt;
 
             if (_spinX >= 0)
             {
-                _spinAngle += 15f;
+                _spinAngle += 500f * dt; // derece/saniye
                 if (_spinAngle >= 0) { _spinAngle = 0; _spinX = _spinY = -1; }
             }
 
             if (_flow <= _result.MaxDistance + 1)
-                _flow += 0.35f;
-            else if (!_eventRaised) // Akım sona ulaştı: sonucu bildir
+                _flow += 12f * dt; // saniyede 12 hücre
+            else if (!_eventRaised)
             {
                 _eventRaised = true;
                 if (_result.IsShortCircuit)
@@ -89,19 +97,20 @@ namespace DevreUstasi.WinForms.Controls
                     Solved?.Invoke(this, EventArgs.Empty);
                 }
             }
-            Invalidate(); // Yeniden çiz
+            Invalidate();
         }
 
         // ---------- Fare ----------
         private float CellSize => _board == null ? 0 :
-            Math.Min((float)Width / _board.Width, (float)Height / _board.Height);
+            (float)Math.Floor(Math.Min((float)Width / _board.Width, (float)Height / _board.Height));
 
         private PointF Origin
         {
             get
             {
                 float s = CellSize;
-                return new PointF((Width - s * _board.Width) / 2f, (Height - s * _board.Height) / 2f);
+                return new PointF((float)Math.Floor((Width - s * _board.Width) / 2f),
+                                  (float)Math.Floor((Height - s * _board.Height) / 2f));
             }
         }
 
@@ -147,6 +156,7 @@ namespace DevreUstasi.WinForms.Controls
         {
             Graphics g = e.Graphics;
             g.SmoothingMode = SmoothingMode.AntiAlias;
+            g.PixelOffsetMode = PixelOffsetMode.HighQuality;
             g.Clear(BgColor);
             if (_board == null || CellSize < 4) return;
 
