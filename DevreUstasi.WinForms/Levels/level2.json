@@ -1,0 +1,162 @@
+﻿{
+    "Id": 2,
+    "Name": "Seviye 2 - Tuzaklı Hat",
+    "Width": 7,
+    "Height": 7,
+    "TimeLimitSeconds": 90,
+    "HasTutorial": false,
+    "Tiles": [
+        {
+            "X": 0,
+            "Y": 3,
+            "Type": "Battery",
+            "Rotation": 0
+        },
+        {
+            "X": 1,
+            "Y": 3,
+            "Type": "Straight",
+            "Rotation": 0
+        },
+        {
+            "X": 2,
+            "Y": 3,
+            "Type": "Corner",
+            "Rotation": 1
+        },
+        {
+            "X": 2,
+            "Y": 2,
+            "Type": "Straight",
+            "Rotation": 1
+        },
+        {
+            "X": 2,
+            "Y": 1,
+            "Type": "TJunction",
+            "Rotation": 2
+        },
+        {
+            "X": 3,
+            "Y": 1,
+            "Type": "Straight",
+            "Rotation": 0
+        },
+        {
+            "X": 4,
+            "Y": 1,
+            "Type": "Corner",
+            "Rotation": 0
+        },
+        {
+            "X": 4,
+            "Y": 2,
+            "Type": "Straight",
+            "Rotation": 1
+        },
+        {
+            "X": 4,
+            "Y": 3,
+            "Type": "TJunction",
+            "Rotation": 1
+        },
+        {
+            "X": 5,
+            "Y": 3,
+            "Type": "Corner",
+            "Rotation": 1
+        },
+        {
+            "X": 5,
+            "Y": 2,
+            "Type": "TJunction",
+            "Rotation": 1
+        },
+        {
+            "X": 5,
+            "Y": 1,
+            "Type": "Straight",
+            "Rotation": 1
+        },
+        {
+            "X": 5,
+            "Y": 0,
+            "Type": "Corner",
+            "Rotation": 0
+        },
+        {
+            "X": 6,
+            "Y": 0,
+            "Type": "Lamp",
+            "Rotation": 0
+        },
+
+        {
+            "X": 1,
+            "Y": 1,
+            "Type": "ShortCircuit",
+            "Rotation": 0
+        },
+        {
+            "X": 3,
+            "Y": 3,
+            "Type": "ShortCircuit",
+            "Rotation": 0
+        },
+        {
+            "X": 6,
+            "Y": 2,
+            "Type": "ShortCircuit",
+            "Rotation": 0
+        },
+
+        {
+            "X": 0,
+            "Y": 0,
+            "Type": "Corner",
+            "Rotation": 1
+        },
+        {
+            "X": 3,
+            "Y": 0,
+            "Type": "Straight",
+            "Rotation": 0
+        },
+        {
+            "X": 0,
+            "Y": 5,
+            "Type": "Corner",
+            "Rotation": 0
+        },
+        {
+            "X": 1,
+            "Y": 5,
+            "Type": "Straight",
+            "Rotation": 0
+        },
+        {
+            "X": 2,
+            "Y": 5,
+            "Type": "Cross",
+            "Rotation": 0
+        },
+        {
+            "X": 3,
+            "Y": 5,
+            "Type": "TJunction",
+            "Rotation": 2
+        },
+        {
+            "X": 5,
+            "Y": 5,
+            "Type": "Corner",
+            "Rotation": 3
+        },
+        {
+            "X": 6,
+            "Y": 5,
+            "Type": "Corner",
+            "Rotation": 1
+        }
+    ]
+}

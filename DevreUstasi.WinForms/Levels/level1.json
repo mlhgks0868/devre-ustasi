@@ -1,0 +1,76 @@
+﻿{
+    "Id": 1,
+    "Name": "Seviye 1 - İlk Devre",
+    "Width": 5,
+    "Height": 5,
+    "TimeLimitSeconds": 0,
+    "HasTutorial": true,
+    "Tiles": [
+        {
+            "X": 0,
+            "Y": 0,
+            "Type": "Battery",
+            "Rotation": 0
+        },
+        {
+            "X": 1,
+            "Y": 0,
+            "Type": "Straight",
+            "Rotation": 0
+        },
+        {
+            "X": 2,
+            "Y": 0,
+            "Type": "Corner",
+            "Rotation": 0
+        },
+        {
+            "X": 2,
+            "Y": 1,
+            "Type": "Straight",
+            "Rotation": 1
+        },
+        {
+            "X": 2,
+            "Y": 2,
+            "Type": "Corner",
+            "Rotation": 1
+        },
+        {
+            "X": 3,
+            "Y": 2,
+            "Type": "TJunction",
+            "Rotation": 0
+        },
+        {
+            "X": 4,
+            "Y": 2,
+            "Type": "Lamp",
+            "Rotation": 0
+        },
+        {
+            "X": 1,
+            "Y": 1,
+            "Type": "TJunction",
+            "Rotation": 0
+        },
+        {
+            "X": 3,
+            "Y": 1,
+            "Type": "ShortCircuit",
+            "Rotation": 0
+        },
+        {
+            "X": 1,
+            "Y": 3,
+            "Type": "Corner",
+            "Rotation": 2
+        },
+        {
+            "X": 3,
+            "Y": 3,
+            "Type": "Straight",
+            "Rotation": 1
+        }
+    ]
+}
