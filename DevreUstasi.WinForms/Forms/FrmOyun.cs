@@ -5,6 +5,9 @@ using System.Windows.Forms;
 using DevreUstasi.Core.Logic;
 using DevreUstasi.Core.Models;
 using DevreUstasi.WinForms.Controls;
+using System.Collections.Generic;
+using System.IO;
+using DevreUstasi.Data.Files;
 
 namespace DevreUstasi.WinForms.Forms
 {
@@ -14,8 +17,11 @@ namespace DevreUstasi.WinForms.Forms
         private readonly BoardControl _board = new BoardControl();
         private readonly Timer _gameTimer = new Timer { Interval = 200 };
         private readonly Stopwatch _watch = new Stopwatch();
+        private readonly TutorialStore _tutorialStore;
         private Label _lblLevel, _lblMoves, _lblTime, _lblStatus;
         private ToolStripMenuItem _mnuPause;
+        private IList<TutorialStep> _tutorialSteps;
+        private int _tutorialIndex = -1;
         private int _shortCircuits, _penaltySeconds;
         private bool _finished;
 
@@ -26,8 +32,12 @@ namespace DevreUstasi.WinForms.Forms
         {
             InitializeComponent();
             _level = level;
+            string dir = Application.StartupPath;
+            _tutorialStore = new TutorialStore(Path.Combine(dir, "Levels", "tutorial.json"),
+                                               Path.Combine(dir, "settings.json"));
             BuildUi();
             StartLevel();
+            if (_level.HasTutorial && !_tutorialStore.IsSeen) BeginTutorial();
         }
 
         private bool HasTimeLimit => _level.TimeLimitSeconds > 0;
@@ -54,6 +64,8 @@ namespace DevreUstasi.WinForms.Forms
                 { mnuRestart, _mnuPause, new ToolStripSeparator(), mnuExit });
             var mnuHelp = new ToolStripMenuItem("Yardım");
             mnuHelp.DropDownItems.Add("Nasıl Oynanır?", null, (s, e) => ShowHelp());
+            if (_level.HasTutorial)
+                mnuHelp.DropDownItems.Add("Öğreticiyi Göster", null, (s, e) => { StartLevel(); BeginTutorial(); });
             menu.Items.AddRange(new ToolStripItem[] { mnuGame, mnuHelp });
             Theme.ApplyMenu(menu);
             MainMenuStrip = menu;
@@ -98,6 +110,7 @@ namespace DevreUstasi.WinForms.Forms
             _board.TileRotated += (s, e) => UpdateLabels();
             _board.ShortCircuit += OnShortCircuit;
             _board.Solved += OnSolved;
+            _board.TutorialAdvance += (s, e) => NextTutorialStep();
             _gameTimer.Tick += (s, e) =>
             {
                 UpdateLabels();
@@ -108,6 +121,8 @@ namespace DevreUstasi.WinForms.Forms
 
         private void StartLevel()
         {
+            _board.ShowTutorialStep(null);
+            _tutorialIndex = -1;
             _board.LoadBoard(Board.FromLevel(_level)); // Dosyadaki karışık hale geri dön
             _shortCircuits = 0;
             _penaltySeconds = 0;
@@ -135,7 +150,7 @@ namespace DevreUstasi.WinForms.Forms
 
         private void TogglePause()
         {
-            if (_finished) return;
+            if (_finished || _tutorialIndex >= 0) return;
             if (_watch.IsRunning)
             {
                 _watch.Stop();
@@ -223,6 +238,37 @@ namespace DevreUstasi.WinForms.Forms
                 "• Az hamle ve kalan süre = yüksek puan.\n\n" +
                 "Ctrl+R: Yeniden başlat   Ctrl+P: Duraklat",
                 "Nasıl Oynanır?", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void BeginTutorial()
+        {
+            _tutorialSteps = _tutorialStore.LoadSteps();
+            if (_tutorialSteps.Count == 0) return;
+            _watch.Reset(); // Öğretici sırasında süre işlemesin
+            _tutorialIndex = 0;
+            ShowCurrentTutorialStep();
+        }
+
+        private void NextTutorialStep()
+        {
+            if (_tutorialIndex < 0) return;
+            _tutorialIndex++;
+            if (_tutorialIndex >= _tutorialSteps.Count) // Öğretici bitti
+            {
+                _board.ShowTutorialStep(null);
+                _tutorialIndex = -1;
+                _tutorialStore.MarkSeen();
+                _watch.Restart();
+                SetStatus("Hadi bakalım! Akımı lambaya ulaştır.", Theme.TextDim);
+                return;
+            }
+            ShowCurrentTutorialStep();
+        }
+
+        private void ShowCurrentTutorialStep()
+        {
+            _board.ShowTutorialStep(_tutorialSteps[_tutorialIndex]);
+            SetStatus("ÖĞRETİCİ  (" + (_tutorialIndex + 1) + "/" + _tutorialSteps.Count + ")", Theme.Accent);
         }
     }
 }

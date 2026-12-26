@@ -53,6 +53,7 @@
   <ItemGroup>
     <Compile Include="Files\JsonLevelRepository.cs" />
     <Compile Include="Files\ReportExporter.cs" />
+    <Compile Include="Files\TutorialStore.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Repositories\Database.cs" />
     <Compile Include="Repositories\SqliteScoreRepository.cs" />

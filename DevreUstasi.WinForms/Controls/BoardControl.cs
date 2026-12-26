@@ -51,6 +51,15 @@ namespace DevreUstasi.WinForms.Controls
             _timer.Tick += OnTick;
         }
 
+        private TutorialStep _tutorial;
+        public event EventHandler TutorialAdvance;
+
+        public void ShowTutorialStep(TutorialStep step) // null = öğreticiyi kapat
+        {
+            _tutorial = step;
+            Invalidate();
+        }
+
         public void LoadBoard(Board board)
         {
             _board = board;
@@ -142,13 +151,23 @@ namespace DevreUstasi.WinForms.Controls
         {
             base.OnMouseClick(e);
             if (IsLocked || _board == null) return;
+
+            // Öğretici: anlatım adımında her tıklama ilerletir
+            if (_tutorial != null && !_tutorial.WaitForRotate)
+            {
+                TutorialAdvance?.Invoke(this, EventArgs.Empty);
+                return;
+            }
+
             if (!HitTest(e.Location, out int x, out int y)) return;
-            if (!_board[x, y].Rotate()) return; // Sabit parça
+            if (_tutorial != null && (x != _tutorial.X || y != _tutorial.Y)) return; // Sadece hedef parça
+            if (!_board[x, y].Rotate()) return;
 
             Moves++;
             _spinX = x; _spinY = y; _spinAngle = -90f;
             Recalculate();
             TileRotated?.Invoke(this, EventArgs.Empty);
+            if (_tutorial != null) TutorialAdvance?.Invoke(this, EventArgs.Empty);
         }
 
         // ---------- Çizim ----------
@@ -165,6 +184,7 @@ namespace DevreUstasi.WinForms.Controls
             for (int x = 0; x < _board.Width; x++)
                 for (int y = 0; y < _board.Height; y++)
                     DrawCell(g, x, y, new RectangleF(o.X + x * s, o.Y + y * s, s, s));
+            if (_tutorial != null) DrawTutorial(g, s, o);
         }
 
         private bool IsLit(int x, int y)
@@ -268,6 +288,60 @@ namespace DevreUstasi.WinForms.Controls
                     using (var b = new SolidBrush(lit ? WireOn : WireOff))
                         g.FillEllipse(b, -j, -j, j * 2, j * 2);
                     break;
+            }
+        }
+
+        private void DrawTutorial(Graphics g, float s, PointF o)
+        {
+            RectangleF target = RectangleF.Empty;
+            if (_tutorial.HasTarget)
+                target = new RectangleF(o.X + _tutorial.X * s, o.Y + _tutorial.Y * s, s, s);
+
+            // 1) Hedef hücre hariç her yeri karart
+            using (var region = new Region(ClientRectangle))
+            using (var dim = new SolidBrush(Color.FromArgb(185, 0, 0, 0)))
+            {
+                if (_tutorial.HasTarget) region.Exclude(target);
+                g.FillRegion(dim, region);
+            }
+
+            // 2) Hedefin etrafında nabız gibi atan çerçeve
+            if (_tutorial.HasTarget)
+            {
+                float grow = 3f + 3f * (float)Math.Sin(_pulse * 2);
+                using (var pen = new Pen(WireOn, 3f))
+                    g.DrawRectangle(pen, target.X - grow, target.Y - grow,
+                                    target.Width + grow * 2, target.Height + grow * 2);
+            }
+
+            // 3) Konuşma balonu
+            string hint = _tutorial.WaitForRotate ? "Vurgulanan parçaya tıkla" : "Devam etmek için tıkla";
+            using (var font = new Font("Segoe UI", Math.Max(14f, s * 0.13f), FontStyle.Bold, GraphicsUnit.Pixel))
+            using (var hintFont = new Font("Segoe UI", Math.Max(11f, s * 0.09f), FontStyle.Regular, GraphicsUnit.Pixel))
+            {
+                float bw = Math.Min(Width - 40, 440);
+                SizeF textSize = g.MeasureString(_tutorial.Text, font, (int)(bw - 32));
+                float bh = textSize.Height + hintFont.Height + 40;
+                float bx = (Width - bw) / 2f;
+                float by;
+                if (!_tutorial.HasTarget) by = (Height - bh) / 2f;
+                else if (target.Bottom + bh + 20 < Height) by = target.Bottom + 16; // Hücrenin altına
+                else by = target.Top - bh - 16;                                     // Yer yoksa üstüne
+                by = Math.Max(8, by);
+
+                var bubble = new RectangleF(bx, by, bw, bh);
+                using (GraphicsPath path = RoundedRect(bubble, 14))
+                using (var fill = new SolidBrush(Color.FromArgb(240, 22, 27, 34)))
+                using (var pen = new Pen(WireOn, 2f))
+                {
+                    g.FillPath(fill, path);
+                    g.DrawPath(pen, path);
+                }
+                using (var tb = new SolidBrush(Color.White))
+                    g.DrawString(_tutorial.Text, font, tb,
+                                 new RectangleF(bx + 16, by + 14, bw - 32, textSize.Height + 4));
+                using (var hb = new SolidBrush(LampOn))
+                    g.DrawString(hint, hintFont, hb, bx + 16, by + 20 + textSize.Height);
             }
         }
 

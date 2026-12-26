@@ -1,0 +1,29 @@
+﻿[
+    {
+        "Text": "Bu PİL. Akım buradan çıkar.",
+        "X": 0,
+        "Y": 0
+    },
+    {
+        "Text": "Bu LAMBA. Akımı buraya ulaştırmalısın.",
+        "X": 4,
+        "Y": 2
+    },
+    {
+        "Text": "Bu kabloya tıkla: her tıklamada 90° döner.",
+        "X": 1,
+        "Y": 0,
+        "WaitForRotate": true
+    },
+    {
+        "Text": "Harika, akım bu kabloya geçti! İki parça birbirine bakarsa akım akar.",
+        "X": 1,
+        "Y": 0
+    },
+    {
+        "Text": "Kırmızı X bir kısa devre tuzağı. Akım ona asla ulaşmamalı!",
+        "X": 3,
+        "Y": 1
+    },
+    { "Text": "Şimdi yolu tamamla ve lambayı yak. Az hamle = yüksek puan!" }
+]
