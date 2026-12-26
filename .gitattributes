@@ -61,3 +61,10 @@
 #*.PDF   diff=astextplain
 #*.rtf   diff=astextplain
 #*.RTF   diff=astextplain
+
+# Görseller ikili dosya olarak işlensin
+*.png binary
+*.jpg binary
+
+# Seviye ve öğretici dosyaları metin olarak işlensin
+*.json text

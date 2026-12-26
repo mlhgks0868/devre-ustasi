@@ -424,3 +424,8 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Devre Ustası: yerel veri ve dağıtım dosyaları
+*.db
+settings.json
+*.zip
