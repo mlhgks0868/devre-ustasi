@@ -55,6 +55,7 @@
     <Compile Include="Controls\BoardControl.cs">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="Controls\ChartStyler.cs" />
     <Compile Include="Controls\Theme.cs" />
     <Compile Include="Forms\FrmAnaMenu.cs">
       <SubType>Form</SubType>
@@ -79,6 +80,18 @@
     </Compile>
     <Compile Include="Forms\FrmOyun.Designer.cs">
       <DependentUpon>FrmOyun.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmSkorlar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmSkorlar.Designer.cs">
+      <DependentUpon>FrmSkorlar.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmSonuc.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmSonuc.Designer.cs">
+      <DependentUpon>FrmSonuc.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

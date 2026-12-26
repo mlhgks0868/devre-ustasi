@@ -59,12 +59,19 @@ namespace DevreUstasi.WinForms.Forms
                 Close();
             });
 
+            var mnuFile = new ToolStripMenuItem("Dosya");
+            mnuFile.DropDownItems.Add("Skorları CSV'ye Aktar...", null, (s, e) =>
+                FrmSkorlar.ExportCsvWithDialog(this, _user.Username, _scores.GetByUser(_user.Id)));
+
+            var mnuScores = new ToolStripMenuItem("Skorlar");
+            mnuScores.DropDownItems.Add("Skor Geçmişi ve Grafik", null, (s, e) => OpenScores());
+
             var mnuHelp = new ToolStripMenuItem("Yardım");
             mnuHelp.DropDownItems.Add("Hakkında", null, (s, e) => MessageBox.Show(
                 "Devre Ustası v0.1\nElektrik Devresi Bulmaca Oyunu\n\nGörsel Programlama Dersi Projesi",
                 "Hakkında", MessageBoxButtons.OK, MessageBoxIcon.Information));
 
-            menu.Items.AddRange(new ToolStripItem[] { mnuGame, mnuAccount, mnuHelp });
+            menu.Items.AddRange(new ToolStripItem[] { mnuFile, mnuGame, mnuScores, mnuAccount, mnuHelp });
             Theme.ApplyMenu(menu);
             MainMenuStrip = menu;
 
@@ -134,26 +141,43 @@ namespace DevreUstasi.WinForms.Forms
 
                 _levelMenuItems[level.Id].Enabled = unlocked;
             }
+            var btnScores = Theme.MakeButton("SKOR GEÇMİŞİ VE GRAFİK", Theme.Warning);
+            btnScores.Width = 440;
+            btnScores.Height = 50;
+            btnScores.Margin = new Padding(0, 10, 0, 0);
+            btnScores.Click += (s, e) => OpenScores();
+            _levelPanel.Controls.Add(btnScores);
         }
 
         private void StartGame(LevelDefinition level)
         {
-            GameResult result;
             Hide();
-            using (var game = new FrmOyun(level))
+            bool playAgain = true;
+            while (playAgain)
             {
-                game.ShowDialog();
-                result = game.Result; // Oyun formundan gelen veri
+                GameResult result;
+                using (var game = new FrmOyun(level))
+                {
+                    game.ShowDialog();
+                    result = game.Result; // Oyun formundan gelen veri
+                }
+                if (result == null) break; // Yarıda bırakıldı
+
+                _scores.Save(_user.Id, result);
+
+                // Sonuç formuna veri aktarımı; Retry dönerse aynı seviye tekrar açılır
+                using (var frm = new FrmSonuc(_user.Username, result, _scores.GetByUser(_user.Id)))
+                    playAgain = frm.ShowDialog() == DialogResult.Retry;
             }
             Show();
-
-            if (result == null) return; // Oyuncu oyunu yarıda bıraktı
-            _scores.Save(_user.Id, result);
-
-            // Aşama 7'de burası sonuç ve grafik formunu açacak
-            MessageBox.Show((result.Completed ? "Tebrikler! " : "Süre doldu. ") +
-                            "Puan: " + result.Score, "Sonuç");
+            DialogResult = DialogResult.None; // Gizle/göster sonrası menü formu açık kalsın
             RefreshLevels();
+        }
+
+        private void OpenScores()
+        {
+            using (var frm = new FrmSkorlar(_user.Username, _scores.GetByUser(_user.Id)))
+                frm.ShowDialog(this);
         }
     }
 }
