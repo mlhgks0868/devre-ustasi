@@ -54,6 +54,27 @@ namespace DevreUstasi.WinForms.Controls
             return b;
         }
 
+        public static TextBox MakeTextBox(int width) => new TextBox
+        {
+            Width = width,
+            BorderStyle = BorderStyle.FixedSingle,
+            BackColor = Surface,
+            ForeColor = TextColor,
+            Font = MakeFont(12f),
+            Margin = new Padding(0, 0, 0, 6)
+        };
+
+        public static Label MakeCaption(string text, int width) => new Label
+        {
+            Text = text,
+            Width = width,
+            Height = 26,
+            ForeColor = TextDim,
+            Font = MakeFont(10f),
+            TextAlign = ContentAlignment.BottomLeft,
+            Margin = new Padding(0, 8, 0, 2)
+        };
+
         // Menüyü koyu temaya boyar
         public static void ApplyMenu(MenuStrip menu)
         {
