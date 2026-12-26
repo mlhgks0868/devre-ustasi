@@ -9,9 +9,11 @@ Parçaları döndür, pilden lambaya kesintisiz bir devre kur, kısa devre tuzak
 ![.NET Framework](https://img.shields.io/badge/.NET%20Framework-4.8-512BD4)
 ![C#](https://img.shields.io/badge/C%23-WinForms-239120)
 ![SQLite](https://img.shields.io/badge/SQLite-veritaban%C4%B1-003B57)
-![Durum](https://img.shields.io/badge/s%C3%BCr%C3%BCm-v0.1%20demo-00E5FF)
+[![Sürüm](https://img.shields.io/github/v/release/mlhgks0868/devre-ustasi?label=s%C3%BCr%C3%BCm&color=00E5FF)](https://github.com/mlhgks0868/devre-ustasi/releases/latest)
 
 ![Oyun ekranı](docs/oyun.png)
+
+### [📥 Windows için indir (v0.1)](https://github.com/mlhgks0868/devre-ustasi/releases/latest)
 
 </div>
 
@@ -42,9 +44,13 @@ Devre Ustası, ızgara üzerindeki kablo, köşe ve bağlantı parçalarını d�
 
 ## 📸 Ekranlar
 
-| Giriş | Oyun | Sonuç |
+| Giriş | Öğretici | Oyun |
 |---|---|---|
-| ![Giriş](docs/giris.png) | ![Oyun](docs/oyun.png) | ![Sonuç](docs/sonuc.png) |
+| ![Giriş](docs/giris.png) | ![Öğretici](docs/ogretici.png) | ![Oyun](docs/oyun.png) |
+
+| Sonuç | Skor geçmişi |
+|---|---|
+| ![Sonuç](docs/sonuc.png) | ![Skor geçmişi](docs/skorlar.png) |
 
 ## 🏗️ Mimari
 
@@ -86,6 +92,15 @@ FrmKayit            FrmSkorlar (geçmiş + grafik + CSV)
 ```
 
 ## 🚀 Çalıştırma
+
+### Hazır sürüm (önerilen)
+
+1. [Releases](https://github.com/mlhgks0868/devre-ustasi/releases/latest) sayfasından `DevreUstasi-v0.1-windows.zip` dosyasını indir.
+2. Zip'i bir klasöre çıkar ve `DevreUstasi.WinForms.exe` dosyasını çalıştır.
+
+Gereksinim: Windows 10/11 (.NET Framework 4.8 hazır yüklü gelir). Uygulama imzasız olduğu için SmartScreen uyarısı çıkarsa **Ek bilgi → Yine de çalıştır** seçeneğini kullan.
+
+### Kaynaktan derleme
 
 1. Depoyu klonla: `git clone https://github.com/mlhgks0868/devre-ustasi.git`
 2. `DevreUstasi.slnx` dosyasını **Visual Studio 2022 veya üstü** ile aç (.NET masaüstü geliştirme iş yükü gerekli).
